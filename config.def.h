@@ -4,7 +4,7 @@
 const unsigned int interval = 1000;
 
 /* text to show if no value can be retrieved */
-static const char unknown_str[] = "n/a";
+static const char unknown_str[] = "";
 
 /* maximum output string length */
 #define MAXLEN 2048
@@ -64,7 +64,25 @@ static const char unknown_str[] = "n/a";
  * wifi_essid          WiFi ESSID                      interface name (wlan0)
  * wifi_perc           WiFi signal in percent          interface name (wlan0)
  */
+static const char get_cpu_temp[] =
+    "sensors coretemp-isa-0000 | awk -F: '{ print $2 }' | sed -n '3p' | sed -r "
+    "'s/[^0-9]*([0-9](.*)°C  ).*/\\1/'";
+static const char get_nvidia_temp[] =
+    "nvidia-settings -q gpucoretemp -t | head -n 1";
+//static const char wlan[] = "python3 -u ~/.config/scripts/wlan.py";
+static const char wlan[] = "wlan";
+static const char get_mpd_info[] = "mpd-info";
 static const struct arg args[] = {
 	/* function format          argument */
-	{ datetime, "%s",           "%F %T" },
+	{cpu_perc,    " \uf2db %s%%", NULL},
+	{run_command, " \uf2c8 %s",   get_cpu_temp},
+	{run_command, " \uf17c %s \u2103",   get_nvidia_temp},
+	{ram_perc,    " \uefc5 %s%%",  NULL},
+	{disk_perc,   " \uf0a0 %s%%", "/"},
+//	{netspeed_rx, " \uf063 %s ",     "enp4s0"},
+//	{netspeed_tx, " \uf062 %s ",     "enp4s0"},
+	{run_command, " %s ", wlan},
+	{vol_perc,    " \uf028 %s",  "/dev/mixer"},
+	{run_command, " \uf001 %s ", get_mpd_info},
+	{datetime,    " %s ",           "\ueab0 %F \ue383 %T" },
 };
