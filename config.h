@@ -69,6 +69,7 @@ static const char get_cpu_temp[] =
     "'s/[^0-9]*([0-9](.*)°C  ).*/\\1/'";
 static const char get_nvidia_temp[] =
     "nvidia-settings -q gpucoretemp -t | head -n 1";
+static const char pipewire_volume[] = "pipewire-volume";
 //static const char wlan[] = "python3 -u ~/.config/scripts/wlan.py";
 static const char wlan[] = "wlan";
 static const char get_mpd_info[] = "mpd-info";
@@ -82,7 +83,7 @@ static const struct arg args[] = {
 //	{netspeed_rx, " \uf063 %s ",     "enp4s0"},
 //	{netspeed_tx, " \uf062 %s ",     "enp4s0"},
 	{run_command, " %s ", wlan},
-	{vol_perc,    " \uf028 %s",  "/dev/mixer"},
+	{run_command, " %s",  pipewire_volume},
 	{run_command, " \uf001 %s ", get_mpd_info},
 	{datetime,    " %s ",           "\ueab0 %F \ue383 %T" },
 };

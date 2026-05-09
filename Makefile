@@ -64,6 +64,8 @@ install: all
 	chmod 755 "$(DESTDIR)$(PREFIX)/bin/wlan"
 	cp -f mpd-info "$(DESTDIR)$(PREFIX)/bin"
 	chmod 755 "$(DESTDIR)$(PREFIX)/bin/mpd-info"
+	cp -f pipewire-volume "$(DESTDIR)$(PREFIX)/bin"
+	chmod 755 "$(DESTDIR)$(PREFIX)/bin/pipewire-volume"
 	mkdir -p "$(DESTDIR)$(MANPREFIX)/man1"
 	cp -f slstatus.1 "$(DESTDIR)$(MANPREFIX)/man1"
 	chmod 644 "$(DESTDIR)$(MANPREFIX)/man1/slstatus.1"

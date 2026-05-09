@@ -54,10 +54,11 @@ its depends on libmpdclient. And you must compile wlan.c and get_mpd_info.c
 
 before installing slstatus.
 
-    gcc -m64 -flto get_mpd_info.c -o mpd-info -lmpdclient
+    gcc -m64 -Wall -O2 -pipe -flto get_mpd_info.c -o mpd-info -lmpdclient
 
-    gcc -m64 -flto wlan.c -o wlan
-
+    gcc -m64 -Wall -O2 -pipe -flto -flto wlan.c -o wlan
+    
+    gcc -m64 -Wall -Os -pipe -O2 -flto pipewire_volume.c -o pipewire-volume
 Afterwards enter the following command to build and install slstatus (if
 necessary as root):
 
